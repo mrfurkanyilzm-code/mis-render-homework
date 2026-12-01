@@ -1,0 +1,109 @@
+{
+  "profile": {
+    "name": "Alex Kaya",
+    "title": "Management Information Systems (MIS) Student & Full-Stack Builder",
+    "location": "Istanbul, Turkey",
+    "email": "alex.kaya@example.edu",
+    "availability": "Open to 2027 Summer Internships & Junior Product/Data/Web Roles",
+    "summary": "MIS undergraduate combining business process analysis with hands-on web development, SQL/data modeling, and applied AI integrations. Experienced in turning ambiguous operational workflows into clean, reliable web applications.",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/example-mis" },
+      { "label": "LinkedIn", "url": "https://linkedin.com/in/example-mis" },
+      { "label": "Portfolio", "url": "https://example.dev" }
+    ]
+  },
+  "education": [
+    {
+      "institution": "Department of Management Information Systems",
+      "degree": "B.S. in Management Information Systems",
+      "period": "2023 – 2027 (Expected)",
+      "gpa": "3.62 / 4.00",
+      "highlights": [
+        "Relevant Coursework: Database Management Systems, Web Application Development, Systems Analysis & Design, Data Analytics, Enterprise Resource Planning (ERP)",
+        "Active member of the University Tech & Analytics Club; co-organized a campus data visualization workshop"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "IT & Business Operations Intern",
+      "organization": "Anatolia Logistics Tech",
+      "period": "Jun 2025 – Sep 2025",
+      "location": "Istanbul",
+      "bullets": [
+        "Built internal SQL reporting queries and automated weekly KPI dashboards, cutting manual spreadsheet prep time by ~4 hours per week.",
+        "Documented order-fulfillment workflows and collaborated with software engineers to eliminate duplicate data entry across two ERP modules.",
+        "Created an internal onboarding checklist portal using HTML, CSS, and JavaScript."
+      ]
+    },
+    {
+      "role": "Undergraduate Lab Assistant — Intro to Databases",
+      "organization": "MIS Department",
+      "period": "Oct 2024 – May 2025",
+      "location": "Campus",
+      "bullets": [
+        "Supported 60+ sophomore students during weekly PostgreSQL and ER-diagram lab sessions.",
+        "Reviewed normalization exercises (1NF–3NF) and helped debug SQL JOIN and aggregation queries."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Chatbot-Supported Interactive CV",
+      "period": "2026",
+      "stack": ["Node.js", "Express", "Google Gemini API", "Vanilla JS", "Render"],
+      "description": "Full-stack resume web application with a grounded AI assistant that answers recruiter questions strictly from structured CV JSON data.",
+      "highlights": [
+        "Server-side Gemini API proxy with rate limiting and input validation to keep API credentials secure.",
+        "Single-source-of-truth JSON schema driving both the printable CV UI and the chatbot's system prompt."
+      ]
+    },
+    {
+      "name": "Campus Inventory & Asset Tracker",
+      "period": "2025",
+      "stack": ["Python", "SQLite", "REST API", "Chart.js"],
+      "description": "Web tracker built for student clubs to manage shared audiovisual equipment check-outs and maintenance schedules.",
+      "highlights": [
+        "Designed a normalized 5-table relational schema and role-based check-out workflow.",
+        "Reduced lost-equipment incidents across 3 student organizations during spring events."
+      ]
+    },
+    {
+      "name": "Retail Demand & Basket Insights Dashboard",
+      "period": "2025",
+      "stack": ["SQL", "Python", "Pandas", "Looker Studio"],
+      "description": "Exploratory analysis of 50,000+ anonymized retail transactions to surface seasonal product bundles and stockout risks.",
+      "highlights": [
+        "Identified top cross-sell category pairs and built executive summary views for non-technical stakeholders."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages & Web",
+      "items": ["JavaScript (ES6+)", "HTML5 & CSS3", "Python", "SQL", "Node.js", "Express"]
+    },
+    {
+      "category": "Data & MIS Systems",
+      "items": ["PostgreSQL", "SQLite", "ER Modeling", "Pandas", "Excel / Power BI", "Systems Analysis (BPMN/UML)"]
+    },
+    {
+      "category": "Tools & Cloud",
+      "items": ["Git & GitHub", "GitHub CLI (gh)", "Render", "Google AI Studio (Gemini API)", "REST APIs"]
+    }
+  ],
+  "certifications": [
+    "Google Data Analytics Professional Certificate (In Progress)",
+    "AWS Cloud Practitioner Essentials (Course Completion)"
+  ],
+  "languages": [
+    { "name": "Turkish", "level": "Native" },
+    { "name": "English", "level": "Professional Working Proficiency (C1)" }
+  ],
+  "suggestedPrompts": [
+    "Summarize Alex's background in 3 bullets",
+    "What technical skills and tools does Alex use?",
+    "Tell me about Alex's internship experience",
+    "What projects has Alex built with AI or SQL?"
+  ]
+}

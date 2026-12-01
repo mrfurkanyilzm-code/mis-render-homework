@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive CV &amp; AI Assistant</title>
+  <meta name="description" content="Interactive CV/Resume page with a Gemini-powered AI assistant." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text" id="topbar-name">Interactive CV</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost" id="theme-toggle" aria-label="Toggle color theme">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">Dark</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="print-btn">
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- CV Document Column -->
+    <article class="cv-sheet" id="cv-sheet" aria-live="polite">
+      <div class="loading-state" id="cv-loading">Loading resume…</div>
+    </article>
+
+    <!-- AI Assistant Column / Drawer -->
+    <aside class="chat-panel no-print" id="chat-panel" aria-label="AI Resume Assistant">
+      <div class="chat-header">
+        <div class="chat-title-group">
+          <div class="chat-avatar" aria-hidden="true">AI</div>
+          <div>
+            <h2 class="chat-title">Ask About My CV</h2>
+            <p class="chat-subtitle">Powered by Google Gemini</p>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <button type="button" class="btn-icon" id="clear-chat-btn" title="Reset conversation" aria-label="Reset conversation">↺</button>
+          <button type="button" class="btn-icon mobile-only" id="close-chat-btn" title="Close assistant" aria-label="Close assistant">✕</button>
+        </div>
+      </div>
+
+      <div class="chat-prompts" id="chat-prompts" aria-label="Suggested questions"></div>
+
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite"></div>
+
+      <form class="chat-form" id="chat-form">
+        <label class="sr-only" for="chat-input">Ask a question about this resume</label>
+        <textarea
+          id="chat-input"
+          class="chat-input"
+          rows="1"
+          maxlength="500"
+          placeholder="Ask about skills, projects, GPA, or experience…"
+          required
+        ></textarea>
+        <button type="submit" class="btn btn-primary chat-send-btn" id="chat-send-btn" aria-label="Send message">
+          Send
+        </button>
+      </form>
+      <div class="chat-footnote">
+        Answers are grounded strictly in the CV data shown on this page.
+      </div>
+    </aside>
+  </main>
+
+  <button type="button" class="chat-fab no-print mobile-only" id="open-chat-btn" aria-label="Open AI Resume Assistant">
+    <span>Ask AI Assistant</span>
+  </button>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
