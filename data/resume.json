@@ -1,109 +1,103 @@
 {
   "profile": {
-    "name": "Alex Kaya",
-    "title": "Management Information Systems (MIS) Student & Full-Stack Builder",
-    "location": "Istanbul, Turkey",
-    "email": "alex.kaya@example.edu",
-    "availability": "Open to 2027 Summer Internships & Junior Product/Data/Web Roles",
-    "summary": "MIS undergraduate combining business process analysis with hands-on web development, SQL/data modeling, and applied AI integrations. Experienced in turning ambiguous operational workflows into clean, reliable web applications.",
-    "links": [
-      { "label": "GitHub", "url": "https://github.com/example-mis" },
-      { "label": "LinkedIn", "url": "https://linkedin.com/in/example-mis" },
-      { "label": "Portfolio", "url": "https://example.dev" }
-    ]
+    "name": "Muhammet Furkan Yılmaz",
+    "title": "Management Information Systems Student at Boğaziçi University",
+    "location": "Sarıyer / Istanbul, Türkiye",
+    "email": "mrfurkanyilzm@gmail.com",
+    "phone": "+90 552 307 68 59",
+    "availability": "Open to Internships in AI, Data, and Technology-Driven Projects",
+    "summary": "Detail-oriented Management Information Systems student at Boğaziçi University with a strong foundation in data management, Python, and SQL. Driven by experience in analytical quality assurance and active engagement in tech-focused student societies, aiming to contribute effectively to AI, data, and technology-driven projects as an intern."
   },
   "education": [
     {
-      "institution": "Department of Management Information Systems",
-      "degree": "B.S. in Management Information Systems",
-      "period": "2023 – 2027 (Expected)",
-      "gpa": "3.62 / 4.00",
+      "institution": "Boğaziçi University",
+      "location": "Istanbul, Türkiye",
+      "degree": "B.A. in Management Information Systems",
+      "period": "2024 – 2029 (Expected)",
+      "gpa": "3.05 / 4.00",
       "highlights": [
-        "Relevant Coursework: Database Management Systems, Web Application Development, Systems Analysis & Design, Data Analytics, Enterprise Resource Planning (ERP)",
-        "Active member of the University Tech & Analytics Club; co-organized a campus data visualization workshop"
+        "GPA: 3.05 / 4.00"
+      ]
+    },
+    {
+      "institution": "Gaziantep Sabahattin Zaim Social Sciences High School",
+      "location": "Gaziantep, Türkiye",
+      "degree": "High School Diploma",
+      "period": "2020 – 2024",
+      "gpa": "96.08 / 100",
+      "highlights": [
+        "Top of Class 2024 — Ranked 709th nationwide in YKS (Turkish University Entrance Exam)",
+        "High School GPA: 96.08 / 100"
       ]
     }
   ],
   "experience": [
     {
-      "role": "IT & Business Operations Intern",
-      "organization": "Anatolia Logistics Tech",
-      "period": "Jun 2025 – Sep 2025",
-      "location": "Istanbul",
+      "role": "Quality Assurance Specialist & Content Auditor",
+      "organization": "Hız Yayıncılık A.Ş.",
+      "location": "Istanbul, Türkiye",
+      "period": "Mar 2026 – Jun 2026",
       "bullets": [
-        "Built internal SQL reporting queries and automated weekly KPI dashboards, cutting manual spreadsheet prep time by ~4 hours per week.",
-        "Documented order-fulfillment workflows and collaborated with software engineers to eliminate duplicate data entry across two ERP modules.",
-        "Created an internal onboarding checklist portal using HTML, CSS, and JavaScript."
-      ]
-    },
-    {
-      "role": "Undergraduate Lab Assistant — Intro to Databases",
-      "organization": "MIS Department",
-      "period": "Oct 2024 – May 2025",
-      "location": "Campus",
-      "bullets": [
-        "Supported 60+ sophomore students during weekly PostgreSQL and ER-diagram lab sessions.",
-        "Reviewed normalization exercises (1NF–3NF) and helped debug SQL JOIN and aggregation queries."
+        "Conducted systematic audits of academic educational materials to identify and rectify typographical, logical, and formatting errors.",
+        "Critically reviewed curriculum questions to enhance content quality, accuracy, and pedagogical alignment.",
+        "Collaborated closely with the editorial team to ensure high-standard publication outputs before distribution."
       ]
     }
   ],
-  "projects": [
+  "leadership": [
     {
-      "name": "Chatbot-Supported Interactive CV",
-      "period": "2026",
-      "stack": ["Node.js", "Express", "Google Gemini API", "Vanilla JS", "Render"],
-      "description": "Full-stack resume web application with a grounded AI assistant that answers recruiter questions strictly from structured CV JSON data.",
-      "highlights": [
-        "Server-side Gemini API proxy with rate limiting and input validation to keep API credentials secure.",
-        "Single-source-of-truth JSON schema driving both the printable CV UI and the chatbot's system prompt."
+      "role": "Active Member",
+      "organization": "Boğaziçi University Management Information Systems Society (MISC)",
+      "location": "Istanbul, Türkiye",
+      "period": "Feb 2026 – Present",
+      "bullets": [
+        "Participated in the organization of tech-focused summits, case competitions, and networking events connecting students with industry leaders.",
+        "Worked collaboratively in subcommittees to drive institutional promotion, workshop logistics, and member engagement."
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "title": "1st Place, Perfetti Van Melle Case Study",
+      "organization": "Boğaziçi BUYAK Club",
+      "role": "Team Lead / Strategist",
+      "period": "Nov 2026",
+      "bullets": [
+        "Designed an integrated launch marketing plan (consumer targeting, point-of-sale activation, launch KPIs) to maximize trial while minimizing portfolio cannibalization."
       ]
     },
     {
-      "name": "Campus Inventory & Asset Tracker",
-      "period": "2025",
-      "stack": ["Python", "SQLite", "REST API", "Chart.js"],
-      "description": "Web tracker built for student clubs to manage shared audiovisual equipment check-outs and maintenance schedules.",
-      "highlights": [
-        "Designed a normalized 5-table relational schema and role-based check-out workflow.",
-        "Reduced lost-equipment incidents across 3 student organizations during spring events."
-      ]
-    },
-    {
-      "name": "Retail Demand & Basket Insights Dashboard",
-      "period": "2025",
-      "stack": ["SQL", "Python", "Pandas", "Looker Studio"],
-      "description": "Exploratory analysis of 50,000+ anonymized retail transactions to surface seasonal product bundles and stockout risks.",
-      "highlights": [
-        "Identified top cross-sell category pairs and built executive summary views for non-technical stakeholders."
+      "title": "1st Place, Pfizer Case Study",
+      "organization": "Boğaziçi BUYAK Club",
+      "role": "Team Lead / Strategist",
+      "period": "Nov 2026",
+      "bullets": [
+        "Designed an integrated marketing, sales, and risk-management plan to launch a new product against aggressive competitors."
       ]
     }
   ],
   "skills": [
     {
-      "category": "Languages & Web",
-      "items": ["JavaScript (ES6+)", "HTML5 & CSS3", "Python", "SQL", "Node.js", "Express"]
+      "category": "Programming & Data",
+      "items": ["Python (Pandas, NumPy)", "SQL", "Relational Database Design"]
     },
     {
-      "category": "Data & MIS Systems",
-      "items": ["PostgreSQL", "SQLite", "ER Modeling", "Pandas", "Excel / Power BI", "Systems Analysis (BPMN/UML)"]
-    },
-    {
-      "category": "Tools & Cloud",
-      "items": ["Git & GitHub", "GitHub CLI (gh)", "Render", "Google AI Studio (Gemini API)", "REST APIs"]
+      "category": "Tools & Productivity",
+      "items": ["MS Office", "Google Workspace", "LaTeX", "Git"]
     }
-  ],
-  "certifications": [
-    "Google Data Analytics Professional Certificate (In Progress)",
-    "AWS Cloud Practitioner Essentials (Course Completion)"
   ],
   "languages": [
     { "name": "Turkish", "level": "Native" },
-    { "name": "English", "level": "Professional Working Proficiency (C1)" }
+    { "name": "English", "level": "Fluent" },
+    { "name": "German", "level": "Intermediate" }
+  ],
+  "interests": [
+    "Tennis"
   ],
   "suggestedPrompts": [
-    "Summarize Alex's background in 3 bullets",
-    "What technical skills and tools does Alex use?",
-    "Tell me about Alex's internship experience",
-    "What projects has Alex built with AI or SQL?"
+    "Summarize Furkan's background at Boğaziçi MIS",
+    "What Python, SQL, and technical skills does Furkan have?",
+    "Tell me about his QA experience at Hız Yayıncılık",
+    "What case competition awards has Furkan won?"
   ]
 }

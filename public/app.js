@@ -63,9 +63,58 @@ function createSection(title) {
   return section;
 }
 
+function renderEntrySection(title, items, mapEntry) {
+  if (!items?.length) return null;
+  const sec = createSection(title);
+
+  for (const rawItem of items) {
+    const entry = mapEntry(rawItem);
+    const item = el('div', 'cv-item');
+    const row = el('div', 'cv-item-header');
+    const left = el('div');
+    left.appendChild(el('h3', 'cv-item-title', entry.heading));
+    if (entry.subheading) {
+      left.appendChild(el('div', 'cv-item-org', entry.subheading));
+    }
+    row.appendChild(left);
+    if (entry.period) {
+      row.appendChild(el('span', 'cv-item-period', entry.period));
+    }
+    item.appendChild(row);
+
+    if (entry.description) {
+      item.appendChild(el('p', 'cv-item-desc', entry.description));
+    }
+    if (entry.bullets?.length) {
+      const ul = el('ul', 'cv-bullets');
+      for (const bullet of entry.bullets) ul.appendChild(el('li', null, bullet));
+      item.appendChild(ul);
+    }
+    if (entry.tags?.length) {
+      const tags = el('div', 'tag-row');
+      for (const tag of entry.tags) tags.appendChild(el('span', 'tag', tag));
+      item.appendChild(tags);
+    }
+    sec.appendChild(item);
+  }
+
+  return sec;
+}
+
 function renderCV(data) {
   cvSheet.innerHTML = '';
-  const { profile, education, experience, projects, skills, certifications, languages } = data;
+  const {
+    profile,
+    education,
+    experience,
+    leadership,
+    awards,
+    projects,
+    skills,
+    certifications,
+    languages,
+    interests
+  } = data;
 
   document.title = `${profile.name} — Interactive CV & AI Assistant`;
   topbarName.textContent = profile.name;
@@ -85,6 +134,11 @@ function renderCV(data) {
     mail.href = `mailto:${profile.email}`;
     meta.appendChild(mail);
   }
+  if (profile.phone) {
+    const phone = el('a', null, profile.phone);
+    phone.href = `tel:${profile.phone.replace(/\s+/g, '')}`;
+    meta.appendChild(phone);
+  }
   for (const link of profile.links || []) {
     if (!link?.url || !link?.label) continue;
     const anchor = el('a', null, link.label);
@@ -100,85 +154,57 @@ function renderCV(data) {
   }
   cvSheet.appendChild(header);
 
-  // Experience
-  if (experience?.length) {
-    const sec = createSection('Experience');
-    for (const job of experience) {
-      const item = el('div', 'cv-item');
-      const row = el('div', 'cv-item-header');
-      const left = el('div');
-      left.appendChild(el('h3', 'cv-item-title', job.role));
-      left.appendChild(
-        el('div', 'cv-item-org', [job.organization, job.location].filter(Boolean).join(' · '))
-      );
-      row.appendChild(left);
-      row.appendChild(el('span', 'cv-item-period', job.period));
-      item.appendChild(row);
-
-      if (job.bullets?.length) {
-        const ul = el('ul', 'cv-bullets');
-        for (const bullet of job.bullets) ul.appendChild(el('li', null, bullet));
-        item.appendChild(ul);
-      }
-      sec.appendChild(item);
-    }
-    cvSheet.appendChild(sec);
-  }
-
-  // Projects
-  if (projects?.length) {
-    const sec = createSection('Projects');
-    for (const proj of projects) {
-      const item = el('div', 'cv-item');
-      const row = el('div', 'cv-item-header');
-      row.appendChild(el('h3', 'cv-item-title', proj.name));
-      if (proj.period) row.appendChild(el('span', 'cv-item-period', proj.period));
-      item.appendChild(row);
-
-      if (proj.description) item.appendChild(el('p', 'cv-item-desc', proj.description));
-
-      if (proj.highlights?.length) {
-        const ul = el('ul', 'cv-bullets');
-        for (const h of proj.highlights) ul.appendChild(el('li', null, h));
-        item.appendChild(ul);
-      }
-
-      if (proj.stack?.length) {
-        const tags = el('div', 'tag-row');
-        for (const tech of proj.stack) tags.appendChild(el('span', 'tag', tech));
-        item.appendChild(tags);
-      }
-      sec.appendChild(item);
-    }
-    cvSheet.appendChild(sec);
-  }
-
   // Education
-  if (education?.length) {
-    const sec = createSection('Education');
-    for (const edu of education) {
-      const item = el('div', 'cv-item');
-      const row = el('div', 'cv-item-header');
-      const left = el('div');
-      left.appendChild(el('h3', 'cv-item-title', edu.degree));
-      left.appendChild(
-        el('div', 'cv-item-org', [edu.institution, edu.gpa ? `GPA: ${edu.gpa}` : ''].filter(Boolean).join(' · '))
-      );
-      row.appendChild(left);
-      row.appendChild(el('span', 'cv-item-period', edu.period));
-      item.appendChild(row);
+  const eduSec = renderEntrySection('Education', education, (edu) => ({
+    heading: edu.degree,
+    subheading: [edu.institution, edu.location].filter(Boolean).join(' · '),
+    period: edu.period,
+    bullets: edu.highlights
+  }));
+  if (eduSec) cvSheet.appendChild(eduSec);
 
-      if (edu.highlights?.length) {
-        const ul = el('ul', 'cv-bullets');
-        for (const h of edu.highlights) ul.appendChild(el('li', null, h));
-        item.appendChild(ul);
-      }
-      sec.appendChild(item);
-    }
-    cvSheet.appendChild(sec);
-  }
+  // Experience
+  const expSec = renderEntrySection('Experience', experience, (job) => ({
+    heading: job.role,
+    subheading: [job.organization, job.location].filter(Boolean).join(' · '),
+    period: job.period,
+    bullets: job.bullets
+  }));
+  if (expSec) cvSheet.appendChild(expSec);
 
-  // Skills
+  // Leadership & Extracurricular Activities
+  const leadSec = renderEntrySection(
+    'Leadership & Extracurricular Activities',
+    leadership,
+    (act) => ({
+      heading: act.role,
+      subheading: [act.organization, act.location].filter(Boolean).join(' · '),
+      period: act.period,
+      bullets: act.bullets
+    })
+  );
+  if (leadSec) cvSheet.appendChild(leadSec);
+
+  // Awards & Case Competitions
+  const awardSec = renderEntrySection('Awards and Case Competitions', awards, (award) => ({
+    heading: award.title,
+    subheading: [award.organization, award.role].filter(Boolean).join(' · '),
+    period: award.period,
+    bullets: award.bullets
+  }));
+  if (awardSec) cvSheet.appendChild(awardSec);
+
+  // Projects (optional)
+  const projSec = renderEntrySection('Projects', projects, (proj) => ({
+    heading: proj.name,
+    period: proj.period,
+    description: proj.description,
+    bullets: proj.highlights,
+    tags: proj.stack
+  }));
+  if (projSec) cvSheet.appendChild(projSec);
+
+  // Technical Skills
   if (skills?.length) {
     const sec = createSection('Technical Skills');
     const grid = el('div', 'skills-grid');
@@ -194,8 +220,8 @@ function renderCV(data) {
     cvSheet.appendChild(sec);
   }
 
-  // Certifications & Languages
-  if (certifications?.length || languages?.length) {
+  // Certifications, Languages & Interests
+  if (certifications?.length || languages?.length || interests?.length) {
     const twoCol = el('div', 'two-col-meta');
 
     if (certifications?.length) {
@@ -211,6 +237,14 @@ function renderCV(data) {
       const ul = el('ul', 'cv-bullets');
       for (const l of languages) ul.appendChild(el('li', null, `${l.name} — ${l.level}`));
       sec.appendChild(ul);
+      twoCol.appendChild(sec);
+    }
+
+    if (interests?.length) {
+      const sec = createSection('Interests');
+      const tags = el('div', 'tag-row');
+      for (const item of interests) tags.appendChild(el('span', 'tag', item));
+      sec.appendChild(tags);
       twoCol.appendChild(sec);
     }
 
