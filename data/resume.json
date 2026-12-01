@@ -6,7 +6,10 @@
     "email": "mrfurkanyilzm@gmail.com",
     "phone": "+90 552 307 68 59",
     "availability": "Open to Internships in AI, Data, and Technology-Driven Projects",
-    "summary": "Detail-oriented Management Information Systems student at Boğaziçi University with a strong foundation in data management, Python, and SQL. Driven by experience in analytical quality assurance and active engagement in tech-focused student societies, aiming to contribute effectively to AI, data, and technology-driven projects as an intern."
+    "summary": "Detail-oriented Management Information Systems student at Boğaziçi University with a strong foundation in data management, Python, and SQL. Driven by experience in analytical quality assurance and active engagement in tech-focused student societies, aiming to contribute effectively to AI, data, and technology-driven projects as an intern.",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/mrfurkanyilzm-code" }
+    ]
   },
   "education": [
     {

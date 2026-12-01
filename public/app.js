@@ -140,7 +140,7 @@ function renderCV(data) {
     meta.appendChild(phone);
   }
   for (const link of profile.links || []) {
-    if (!link?.url || !link?.label) continue;
+    if (!link?.url || !link?.label || !/^https?:\/\//i.test(link.url)) continue;
     const anchor = el('a', null, link.label);
     anchor.href = link.url;
     anchor.target = '_blank';
